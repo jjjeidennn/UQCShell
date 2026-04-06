@@ -1,0 +1,942 @@
+URL to view log online:
+https://source.eait.uq.edu.au/viewvc/csse2310-2025-sem2/csse2310-s4882197/trunk/a3/?view=log
+
+Retrieving logs at Fri Oct 10 13:38:11 AEST 2025
+------------------------------------------------------------------------
+r1 | uqestayk@uq.edu.au | 2025-07-25 18:11:32 +1000 (Fri, 25 Jul 2025) | 1 line
+Changed paths:
+   A /play
+   A /prac
+   A /trunk
+   A /trunk/a1
+   A /trunk/a3
+   A /trunk/a4
+
+Initial repository structure
+
+
+------------------------------------------------------------------------
+r52 | s4882197@uq.edu.au | 2025-09-18 18:39:34 +1000 (Thu, 18 Sep 2025) | 2 lines
+Changed paths:
+   A /trunk/a3/makefile
+
+"add makefile to build uqcshell with proper flags, library linking, and clean target"
+
+
+Index: makefile
+ makefile |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+------------------------------------------------------------------------
+r53 | s4882197@uq.edu.au | 2025-09-20 20:10:16 +1000 (Sat, 20 Sep 2025) | 2 lines
+Changed paths:
+   A /trunk/a3/main.c
+
+"implement basic uqcshell loop with prompt, input handling, and unknown command response"
+
+
+Index: main.c
+ main.c |   39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+------------------------------------------------------------------------
+r54 | s4882197@uq.edu.au | 2025-09-21 22:08:12 +1000 (Sun, 21 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add help command to print summary of available shell commands"
+
+
+Index: main.c
+ main.c |   41 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r55 | s4882197@uq.edu.au | 2025-09-22 17:41:38 +1000 (Mon, 22 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add run_command function that prints usage error to stderr when no args given, and tokenises input into argv array"
+
+
+Index: main.c
+ main.c |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+------------------------------------------------------------------------
+r56 | s4882197@uq.edu.au | 2025-09-24 20:07:29 +1000 (Wed, 24 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement run_command with fork, exec, and pipe redirection for stdin, stdout, stderr"
+
+
+Index: main.c
+ main.c |   70 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 68 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r57 | s4882197@uq.edu.au | 2025-09-26 15:05:49 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add check_children() to monitor child processes and print termination status with exit code or signal"
+
+
+Index: main.c
+ main.c |   67 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 60 insertions(+), 7 deletions(-)
+
+------------------------------------------------------------------------
+r58 | s4882197@uq.edu.au | 2025-09-26 15:25:46 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug with extra newline after exit in uqcshell while preserving ctrl+d behaviour"
+
+
+Index: main.c
+ main.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r59 | s4882197@uq.edu.au | 2025-09-26 15:32:04 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix typo in print_help_summary() message"
+
+
+Index: main.c
+ main.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+------------------------------------------------------------------------
+r60 | s4882197@uq.edu.au | 2025-09-26 15:36:27 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix typos in print_help_summary() message"
+
+
+Index: main.c
+ main.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r61 | s4882197@uq.edu.au | 2025-09-26 17:36:18 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main() to use read_line() and split_space_not_quote(), fixing leading/trailing space handling in command args"
+
+
+Index: main.c
+ main.c |   82 ++++++++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 51 insertions(+), 31 deletions(-)
+
+------------------------------------------------------------------------
+r62 | s4882197@uq.edu.au | 2025-09-26 17:48:30 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix typo in print_help_summary() message"
+
+
+Index: main.c
+ main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r63 | s4882197@uq.edu.au | 2025-09-26 19:38:03 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add print_pipe_output() & update check_children() to output final stdout/stderr before closing pipes"
+
+
+Index: main.c
+ main.c |   53 +++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 31 insertions(+), 22 deletions(-)
+
+------------------------------------------------------------------------
+r64 | s4882197@uq.edu.au | 2025-09-26 20:05:43 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in check_children() for immediate child failure detection"
+
+
+Index: main.c
+ main.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
+------------------------------------------------------------------------
+r65 | s4882197@uq.edu.au | 2025-09-26 20:15:23 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in main() with stdout so child failures are reported before next prompt"
+
+
+Index: main.c
+ main.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+------------------------------------------------------------------------
+r66 | s4882197@uq.edu.au | 2025-09-26 20:46:52 +1000 (Fri, 26 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in main() to print immediately terminated child output after run_command()"
+
+
+Index: main.c
+ main.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r67 | s4882197@uq.edu.au | 2025-09-28 16:34:09 +1000 (Sun, 28 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement list_command(0 to display all currently runnning processes with names, PID, and args"
+
+
+Index: main.c
+ main.c |   67 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 66 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r68 | s4882197@uq.edu.au | 2025-09-28 17:04:07 +1000 (Sun, 28 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in check_children to free command and args of terminated child processes"
+
+
+Index: main.c
+ main.c |   49 ++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 36 insertions(+), 13 deletions(-)
+
+------------------------------------------------------------------------
+r69 | s4882197@uq.edu.au | 2025-09-28 17:09:30 +1000 (Sun, 28 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"revert main.c back to revision 67"
+
+
+Index: main.c
+ main.c |   49 +++++++++++++------------------------------------
+ 1 file changed, 13 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r70 | s4882197@uq.edu.au | 2025-09-28 17:25:42 +1000 (Sun, 28 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix typo in list_command() print statement"
+
+
+Index: main.c
+ main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r71 | s4882197@uq.edu.au | 2025-09-28 17:48:48 +1000 (Sun, 28 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix another typo in list_command() print statement"
+
+
+Index: main.c
+ main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r72 | s4882197@uq.edu.au | 2025-09-29 20:37:36 +1000 (Mon, 29 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement setup_signals() & refactor main() to handle SIGINT, SIGCHLD, and SIGPIPE logic in uqcshell"
+
+
+Index: main.c
+ main.c |   52 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+
+------------------------------------------------------------------------
+r73 | s4882197@uq.edu.au | 2025-09-29 20:49:33 +1000 (Mon, 29 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in main() where 'There are no active processes' prints to stderr instead of stdout"
+
+
+Index: main.c
+ main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r74 | s4882197@uq.edu.au | 2025-09-30 00:02:00 +1000 (Tue, 30 Sep 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement read_command() to read non-blocking stdout / stderr, refactor main() to handle read <PID>"
+
+
+Index: main.c
+ main.c |   46 +++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r75 | s4882197@uq.edu.au | 2025-10-01 18:05:48 +1000 (Wed, 01 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in print_pipe_output() to not closing file descriptors"
+
+
+Index: main.c
+ main.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r76 | s4882197@uq.edu.au | 2025-10-01 20:06:24 +1000 (Wed, 01 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement send_command() to send messages to child process stdin and handle errors in uqcshell"
+
+
+Index: main.c
+ main.c |   61 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 59 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r77 | s4882197@uq.edu.au | 2025-10-02 12:55:52 +1000 (Thu, 02 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement reset_command() to terminate all child processes, wait with 1s timeout, force kill remaining processes, and clean up"
+
+
+Index: main.c
+ main.c |   71 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+
+------------------------------------------------------------------------
+r78 | s4882197@uq.edu.au | 2025-10-02 14:45:03 +1000 (Thu, 02 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in main() and reset_command() where eof/exit did not terminate all child processes, now suppress reset messages when appropriate, and ensure proper newline formatting"
+
+
+Index: main.c
+ main.c |   32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
+
+------------------------------------------------------------------------
+r79 | s4882197@uq.edu.au | 2025-10-02 15:13:35 +1000 (Thu, 02 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in main() where leftover child process memory was not freed on exit"
+
+
+Index: main.c
+ main.c |   29 +++++++++++++++++++++--------
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+------------------------------------------------------------------------
+r80 | s4882197@uq.edu.au | 2025-10-02 23:57:49 +1000 (Thu, 02 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement job_command() to execute commands from job file line by lone, handling help, run, list, and reset commands"
+
+
+Index: main.c
+ main.c |   92 ++++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 75 insertions(+), 17 deletions(-)
+
+------------------------------------------------------------------------
+r81 | s4882197@uq.edu.au | 2025-10-03 00:28:37 +1000 (Fri, 03 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in run_command() to include space after comma when printing for args and redirections"
+
+
+Index: main.c
+ main.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r82 | s4882197@uq.edu.au | 2025-10-08 12:03:03 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"implement pipeline_command() functionality, fix bug in print_pipe_output where pipeline processes caused stdout to hang indefinitely by enabling non-blocking reads, then restore original blocking mode afterwards"
+
+
+Index: main.c
+ main.c |  191 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 188 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r83 | s4882197@uq.edu.au | 2025-10-08 13:49:46 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in pipeline_command(0 where processes args was null, causing list to print null for pipeline processes"
+
+
+Index: main.c
+ main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r84 | s4882197@uq.edu.au | 2025-10-08 15:57:49 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to implement < and > file redirection functionality with proper error handling"
+
+
+Index: main.c
+ main.c |   92 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 80 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r85 | s4882197@uq.edu.au | 2025-10-08 16:13:44 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in run_command() where missing returns on redirection errors allowed processes to launch"
+
+
+Index: main.c
+ main.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+------------------------------------------------------------------------
+r86 | s4882197@uq.edu.au | 2025-10-08 19:13:05 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main.c by implementing cleanup_process() to remove duplicated pipe / memory cleanup and defining name constants for specific numbers"
+
+
+Index: main.c
+ main.c |  115 ++++++++++++++++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 79 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r87 | s4882197@uq.edu.au | 2025-10-08 19:58:38 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor read_command() and send_command() to use get_child_process(), and simplify send_command(0 by using build_message()"
+
+
+Index: main.c
+ main.c |  105 +++++++++++++++++++++++++++++++++--------------------------------
+ 1 file changed, 54 insertions(+), 51 deletions(-)
+
+------------------------------------------------------------------------
+r88 | s4882197@uq.edu.au | 2025-10-08 22:32:04 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main() and job_command() to use handle_shell_command() for command handling"
+
+
+Index: main.c
+ main.c |  236 ++++++++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 131 insertions(+), 105 deletions(-)
+
+------------------------------------------------------------------------
+r89 | s4882197@uq.edu.au | 2025-10-08 23:19:51 +1000 (Wed, 08 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main() to use process_sigint() and fix bug in handle_shell_command() to properly free memory and print exit message by adding exitFlag"
+
+
+Index: main.c
+ main.c |  153 +++++++++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 89 insertions(+), 64 deletions(-)
+
+------------------------------------------------------------------------
+r90 | s4882197@uq.edu.au | 2025-10-09 19:57:55 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main() to handle sigint with process_sigint(), fix bug in pipeline_command() so child stderr correctly piped instead of going to terminal"
+
+
+Index: main.c
+ main.c |  164 ++++++++++++++++++++++-------------------------------------------
+ 1 file changed, 57 insertions(+), 107 deletions(-)
+
+------------------------------------------------------------------------
+r91 | s4882197@uq.edu.au | 2025-10-09 22:02:32 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to use create_process_pipes(0 and setup_run_parent_pipes(), define constants MIN_TOKENS_JOB, PIPE_READ, PIPE_WRITE, PIPE_ENDS"
+
+
+Index: main.c
+ main.c |  245 ++++++++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 138 insertions(+), 107 deletions(-)
+
+------------------------------------------------------------------------
+r92 | s4882197@uq.edu.au | 2025-10-09 22:21:27 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() by implementing parse_redirections() to improve readability and maintainability of handling input / output redirections"
+
+
+Index: main.c
+ main.c |  119 ++++++++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 75 insertions(+), 44 deletions(-)
+
+------------------------------------------------------------------------
+r93 | s4882197@uq.edu.au | 2025-10-09 22:36:30 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to use build_exec_args() helper"
+
+
+Index: main.c
+ main.c |   55 ++++++++++++++++---------------------------------------
+ 1 file changed, 16 insertions(+), 39 deletions(-)
+
+------------------------------------------------------------------------
+r94 | s4882197@uq.edu.au | 2025-10-09 22:47:09 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to use build_args_string() for constructing process argument strings"
+
+
+Index: main.c
+ main.c |   62 ++++++++++++++++++++++++++++++++++++++++++++------------------
+ 1 file changed, 44 insertions(+), 18 deletions(-)
+
+------------------------------------------------------------------------
+r95 | s4882197@uq.edu.au | 2025-10-09 23:05:18 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to use redirect_process_pipes(), redirect_files(), build_args_string() for file redirection and argument string building"
+
+
+Index: main.c
+ main.c |  134 +++++++++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 77 insertions(+), 57 deletions(-)
+
+------------------------------------------------------------------------
+r96 | s4882197@uq.edu.au | 2025-10-09 23:31:02 +1000 (Thu, 09 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() to use handle_run_parent() and handle_run_child() for parent and child setup, and move process info storage into store_run_process_info()"
+
+
+Index: main.c
+ main.c |  130 ++++++++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 73 insertions(+), 57 deletions(-)
+
+------------------------------------------------------------------------
+r97 | s4882197@uq.edu.au | 2025-10-10 00:16:31 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"revert main.c to revision 95, refactor run_command() by implementing store_process_info() for clarity and reuse"
+
+
+Index: main.c
+ main.c |  129 ++++++++++++++++++++++++++++++++---------------------------------
+ 1 file changed, 65 insertions(+), 64 deletions(-)
+
+------------------------------------------------------------------------
+r98 | s4882197@uq.edu.au | 2025-10-10 00:23:48 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() by implementing handle_run_parent(0 to handle parent setup, logging, and child tracking"
+
+
+Index: main.c
+ main.c |   86 +++++++++++++++++++++--------------------------------------------
+ 1 file changed, 29 insertions(+), 57 deletions(-)
+
+------------------------------------------------------------------------
+r99 | s4882197@uq.edu.au | 2025-10-10 00:33:15 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor run_command() by implementing handle_run_child() to handle child setup, redirections, and execution"
+
+
+Index: main.c
+ main.c |   48 ++++++++++++++++++++++++++++--------------------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
+
+------------------------------------------------------------------------
+r100 | s4882197@uq.edu.au | 2025-10-10 00:50:06 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor reset_command() by implementing wait_children_timeout() and defining WAIT_CHILD_TIMEOUT_SEC"
+
+
+Index: main.c
+ main.c |   73 ++++++++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 46 insertions(+), 27 deletions(-)
+
+------------------------------------------------------------------------
+r101 | s4882197@uq.edu.au | 2025-10-10 01:07:03 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing parse_pipeline_commands() to handle command parsing and cleanup on failure"
+
+
+Index: main.c
+ main.c |   80 +++++++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 44 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r102 | s4882197@uq.edu.au | 2025-10-10 01:32:03 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing create_pipeline_pipes() to allocate and initialise pipeline pipes with cleanup on failure"
+
+
+Index: main.c
+ main.c |   96 +++++++++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 56 insertions(+), 40 deletions(-)
+
+------------------------------------------------------------------------
+r103 | s4882197@uq.edu.au | 2025-10-10 01:45:38 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing create_stderr_pipes() to handle stderr pipe creation and cleanup"
+
+
+Index: main.c
+ main.c |  100 ++++++++++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 59 insertions(+), 41 deletions(-)
+
+------------------------------------------------------------------------
+r104 | s4882197@uq.edu.au | 2025-10-10 02:18:46 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing create_parent_pipes() to extract parent pipe creation, fix bug in pipeline_command(0 where using int** for pipes caused bad Address errors by using int[PIPE_ENDS] arrays for pipeline and stderr pipes"
+
+
+Index: main.c
+ main.c |  156 ++++++++++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 93 insertions(+), 63 deletions(-)
+
+------------------------------------------------------------------------
+r105 | s4882197@uq.edu.au | 2025-10-10 02:33:12 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing close_pipe_ends() and cleanup_pipeline_resources() to extract pipe and resource cleanup, and for clarity and reuse"
+
+
+Index: main.c
+ main.c |  120 ++++++++++++++++++++++++++++++-----------------------------------
+ 1 file changed, 57 insertions(+), 63 deletions(-)
+
+------------------------------------------------------------------------
+r106 | s4882197@uq.edu.au | 2025-10-10 02:51:16 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing store_pipeline_process_info() to handle parent-side process setup"
+
+
+Index: main.c
+ main.c |  109 +++++++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 60 insertions(+), 49 deletions(-)
+
+------------------------------------------------------------------------
+r107 | s4882197@uq.edu.au | 2025-10-10 02:58:08 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix typo in store_pipeline_process_info() with renaming cmdIndex to commandIndex"
+
+
+Index: main.c
+ main.c |   65 +++++++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 35 insertions(+), 30 deletions(-)
+
+------------------------------------------------------------------------
+r108 | s4882197@uq.edu.au | 2025-10-10 03:21:29 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipelin_command() by implementing setup_child_pipeline_fds() to handle child process stdin, stdou, stderr pipe setup and cleanup"
+
+
+Index: main.c
+ main.c |  125 +++++++++++++++++++++++++++++++++++------------------------------
+ 1 file changed, 69 insertions(+), 56 deletions(-)
+
+------------------------------------------------------------------------
+r109 | s4882197@uq.edu.au | 2025-10-10 03:40:48 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline-related functions to use close_pipe_array() for pipe cleanup and for better modularity"
+
+
+Index: main.c
+ main.c |  110 +++++++++++++++++++++++++++--------------------------------------
+ 1 file changed, 46 insertions(+), 64 deletions(-)
+
+------------------------------------------------------------------------
+r110 | s4882197@uq.edu.au | 2025-10-10 04:05:41 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline functions to use free_pipeline_resources() for consistent cleanup and improved modularity"
+
+
+Index: main.c
+ main.c |  141 ++++++++++++++++++++++++++++++++---------------------------------
+ 1 file changed, 71 insertions(+), 70 deletions(-)
+
+------------------------------------------------------------------------
+r111 | s4882197@uq.edu.au | 2025-10-10 04:12:05 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"fix bug in parse_pipeline_commands() with missing return false statement"
+
+
+Index: main.c
+ main.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+------------------------------------------------------------------------
+r112 | s4882197@uq.edu.au | 2025-10-10 04:33:44 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command() by implementing setup_pipeline_pipes() to streamline pipeline and stderr pipe setup"
+
+
+Index: main.c
+ main.c |  115 +++++++++++++++++++++++++++++++----------------------------------
+ 1 file changed, 56 insertions(+), 59 deletions(-)
+
+------------------------------------------------------------------------
+r113 | s4882197@uq.edu.au | 2025-10-10 04:48:11 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor pipeline_command to use check_pipeline_tokens() for token count validation"
+
+
+Index: main.c
+ main.c |   52 ++++++++++++++--------------------------------------
+ 1 file changed, 14 insertions(+), 38 deletions(-)
+
+------------------------------------------------------------------------
+r114 | s4882197@uq.edu.au | 2025-10-10 04:58:48 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"refactor main() by implementing handle_empty_line(), check_and_continue(), and free_line_tokens() for improved readability"
+
+
+Index: main.c
+ main.c |   97 ++++++++++++++++++++++++++++++++++-------------------------------
+ 1 file changed, 51 insertions(+), 46 deletions(-)
+
+------------------------------------------------------------------------
+r115 | s4882197@uq.edu.au | 2025-10-10 10:51:37 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for handle_sigint(), print_help_summary(), cleanup_process()"
+
+
+Index: main.c
+ main.c |   40 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
+
+------------------------------------------------------------------------
+r116 | s4882197@uq.edu.au | 2025-10-10 10:57:43 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for print_pipe_output() and check_children()"
+
+
+Index: main.c
+ main.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+------------------------------------------------------------------------
+r117 | s4882197@uq.edu.au | 2025-10-10 11:08:29 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for parse_redirections(), build_exec_args(), create_process_pipes()"
+
+
+Index: main.c
+ main.c |   30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+------------------------------------------------------------------------
+r118 | s4882197@uq.edu.au | 2025-10-10 11:20:47 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for setup_run_parent_pipes(), build_args_string() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r119 | s4882197@uq.edu.au | 2025-10-10 11:33:21 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for redirect_process_pipes(), redirect_files(), store_run_process_info() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+------------------------------------------------------------------------
+r120 | s4882197@uq.edu.au | 2025-10-10 11:42:46 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for handle_run_parent() and handle_run_child() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   36 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r121 | s4882197@uq.edu.au | 2025-10-10 11:50:58 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for run_commmand(), list_command(), and setup_signals() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+------------------------------------------------------------------------
+r122 | s4882197@uq.edu.au | 2025-10-10 12:15:37 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for get_child_process(),  read_command(), build_message() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+------------------------------------------------------------------------
+r123 | s4882197@uq.edu.au | 2025-10-10 12:22:15 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for build_message(),  send_command() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+------------------------------------------------------------------------
+r124 | s4882197@uq.edu.au | 2025-10-10 12:31:45 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for wait_children_timeout(),  reset_command(), close_pipe_array() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+------------------------------------------------------------------------
+r125 | s4882197@uq.edu.au | 2025-10-10 12:49:25 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for free_pipeline_resources(),  parse_pipeline_commands(), create_pipeline_pipes(), create_stderr_pipes() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+------------------------------------------------------------------------
+r126 | s4882197@uq.edu.au | 2025-10-10 12:59:17 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for  create_parent_pipes(), close_pipe_ends(),  cleanup_pipeline_resources(), check_pipeline_tokens() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+------------------------------------------------------------------------
+r127 | s4882197@uq.edu.au | 2025-10-10 13:13:30 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings for store_pipeline_process_info(), setup_child_pipeline_fds(), setup_pipeline_pipes() for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+------------------------------------------------------------------------
+r128 | s4882197@uq.edu.au | 2025-10-10 13:37:57 +1000 (Fri, 10 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a3/main.c
+
+"add docstrings to all functions in main.c for improved code documentation and readability"
+
+
+Index: main.c
+ main.c |   71 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 70 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
